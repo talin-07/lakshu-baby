@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Heartfelt Apology</title>
+  <style>
+    /* Soft pink and rose gradient background */
+    :root {
+      color-scheme: light;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --bg1: #ffe7f0;
+      --bg2: #ffd6e8;
+      --bg3: #f9d4e5;
+      --card: rgba(255, 255, 255, 0.75);
+      --card-border: rgba(255, 255, 255, 0.75);
+      --text: #3b2b35;
+      --muted: #6f5564;
+      --accent: #e81e53;
+      --shadow: 0 28px 80px rgba(153, 91, 122, 0.18);
+      --heart-shadow: 0 0 35px rgba(232, 30, 83, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 18px;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.82), transparent 55%);
+      top: -120px;
+      left: -100px;
+      filter: blur(32px);
+    }
+
+    body::after {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.65), transparent 50%);
+      bottom: -80px;
+      right: -70px;
+      filter: blur(26px);
+    }
+
+    /* floating hearts with varied sizes, speeds, and horizontal sway */
+    .floating-heart {
+      position: absolute;
+      will-change: transform, opacity;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: center;
+      filter: drop-shadow(0 6px 10px rgba(231,30,83,0.06));
+    }
+
+    /* individual hearts with different positions, sizes and delays */
+    .floating-heart.f1 { left: 8%; top: 84%; font-size:18px; animation: floatUpSwirl 10s linear infinite; animation-delay: 0s; }
+    .floating-heart.f2 { left: 18%; top: 70%; font-size:22px; animation: floatUpSwirl 11s linear infinite; animation-delay: 1.2s; }
+    .floating-heart.f3 { left: 32%; top: 24%; font-size:20px; animation: floatUpSwirl 9s linear infinite; animation-delay: 2.6s; }
+    .floating-heart.f4 { left: 46%; top: 88%; font-size:16px; animation: floatUpSwirl 12s linear infinite; animation-delay: 3.4s; }
+    .floating-heart.f5 { left: 60%; top: 18%; font-size:24px; animation: floatUpSwirl 10.5s linear infinite; animation-delay: 4.2s; }
+    .floating-heart.f6 { left: 72%; top: 62%; font-size:14px; animation: floatUpSwirl 13s linear infinite; animation-delay: 5s; }
+    .floating-heart.f7 { left: 88%; top: 30%; font-size:20px; animation: floatUpSwirl 9.5s linear infinite; animation-delay: 6s; }
+    .floating-heart.f8 { left: 52%; top: 56%; font-size:16px; animation: floatUpSwirl 11.2s linear infinite; animation-delay: 7.1s; }
+    .floating-heart.f9 { left: 40%; top: 40%; font-size:18px; animation: floatUpSwirl 10.8s linear infinite; animation-delay: 8.3s; }
+
+    @keyframes floatUpSwirl {
+      0% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0; }
+      10% { opacity: 0.85; }
+      30% { transform: translate3d(-8px, -60px, 0) rotate(-6deg) scale(1.02); }
+      50% { transform: translate3d(6px, -140px, 0) rotate(4deg) scale(1.06); }
+      70% { transform: translate3d(-6px, -220px, 0) rotate(-2deg) scale(0.98); }
+      90% { opacity: 0.5; }
+      100% { transform: translate3d(0, -320px, 0) scale(0.9); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      width: min(760px, 100%);
+      max-width: 760px;
+      padding: 42px 38px;
+      border-radius: 32px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .hero {
+      display: grid;
+      justify-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .heart-center {
+      font-size: clamp(72px, 12vw, 110px);
+      color: #f72b66;
+      animation: heartPulse 1.3s ease-in-out infinite;
+      text-shadow: var(--heart-shadow);
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(0.95); }
+      75% { transform: scale(1.05); }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 2.6vw, 3rem);
+      letter-spacing: -0.03em;
+      color: #3d2936;
+      margin: 0;
+      text-align: center;
+    }
+
+    .content {
+      display: grid;
+      gap: 22px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1rem;
+      max-width: 690px;
+      margin: 0 auto;
+    }
+
+    .content p {
+      margin: 0;
+    }
+
+    .content strong {
+      color: #4a3040;
+      font-weight: 600;
+    }
+
+    .promise-box {
+      margin-top: 24px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(232, 30, 83, 0.18);
+      background: rgba(255, 246, 249, 0.84);
+      color: #381c2c;
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(232, 30, 83, 0.08);
+    }
+
+    .note {
+      margin-top: 10px;
+      color: #7f6475;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 24px 14px; }
+      .card { padding: 32px 24px; }
+      .content { gap: 18px; }
+      .promise-box { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <span class="floating-heart f1">❤️</span>
+  <span class="floating-heart f2">💕</span>
+  <span class="floating-heart f3">💗</span>
+  <span class="floating-heart f4">💖</span>
+  <span class="floating-heart f5">❤️‍🔥</span>
+  <span class="floating-heart f6">💞</span>
+  <span class="floating-heart f7">💓</span>
+  <span class="floating-heart f8">💘</span>
+  <span class="floating-heart f9">💝</span>
+
+  <article class="card">
+    <div class="hero">
+      <div class="heart-center" aria-hidden="true">❤️</div>
+      <h1>For my queen</h1>
+    </div>
+
+    <section class="content">
+      <!-- Edit the message below if you want to change the apology text -->
+      <p>I am really sorry for not talking to you properly for the past 2 months. I know the past affected me and I did not handle things in the right way.</p>
+      <p>Being without you for 40 days made me realize everything. I worried so much, missed you deeply, and understood how important you are to me.</p>
+      <p>I don’t want to repeat the same mistake again, and I want to be better for us every day.</p>
+      <!-- End of editable message -->
+
+      <div class="promise-box">
+        I promise I will do my best to make my queen happy, respected, and loved every single day.
+      </div>
+    </section>
+  </article>
+</body>
+</html>
